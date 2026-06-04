@@ -1,0 +1,57 @@
+{
+  "appName": "Antigravity MotoLogger",
+  "version": "1.0.0",
+  "maintenanceIntervals": [
+    {
+      "id": "oil_change",
+      "name": "Oil Change",
+      "mileageInterval": 5000,
+      "timeIntervalMonths": 6,
+      "severity": "High",
+      "description": "Engine oil and filter replacement to keep the motor running smoothly."
+    },
+    {
+      "id": "mot_test",
+      "name": "MOT Test & Inspection",
+      "mileageInterval": 12000,
+      "timeIntervalMonths": 12,
+      "severity": "Critical",
+      "description": "Annual safety, roadworthiness, and exhaust emissions inspection required by law."
+    },
+    {
+      "id": "tire_rotation",
+      "name": "Tire Rotation & Balance",
+      "mileageInterval": 8000,
+      "timeIntervalMonths": 6,
+      "severity": "Medium",
+      "description": "Rotating tires ensures even wear and extends tread life."
+    },
+    {
+      "id": "brake_check",
+      "name": "Brake System Inspection",
+      "mileageInterval": 15000,
+      "timeIntervalMonths": 12,
+      "severity": "High",
+      "description": "Checking brake pads, rotors, and fluids for safety and stopping power."
+    },
+    {
+      "id": "air_filter",
+      "name": "Engine & Cabin Air Filter",
+      "mileageInterval": 15000,
+      "timeIntervalMonths": 12,
+      "severity": "Low",
+      "description": "Replacing dirty filters to maintain clean air inside the engine and cabin."
+    }
+  ],
+  "serviceCategories": [
+    "Oil Change",
+    "MOT",
+    "Brakes",
+    "Tires & Alignment",
+    "Battery & Electrical",
+    "Suspension & Steering",
+    "Engine & Transmission",
+    "Fluids Flush",
+    "General Repair"
+  ]
+}
