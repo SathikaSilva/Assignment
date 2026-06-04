@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { auth } from '../firebase';
+import { auth, db } from '../firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 
 export default function Login({ onSwitchToSignup }) {
   const [email, setEmail] = useState('');
@@ -12,7 +13,15 @@ export default function Login({ onSwitchToSignup }) {
     setError('');
     
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Ensure the user is in the 'users' collection even if they logged in instead of signing up
+      await setDoc(doc(db, 'users', user.uid), {
+        uid: user.uid,
+        email: email,
+        lastLogin: new Date().toISOString()
+      }, { merge: true });
     } catch (err) {
       setError(err.message);
     }
