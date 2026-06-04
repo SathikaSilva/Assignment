@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
-import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query, where } from 'firebase/firestore';
 import { FaEdit, FaTrash, FaCheck } from 'react-icons/fa';
+import { useAppContext } from '../context/AppContext';
 
 export default function Reminders() {
+  const { user } = useAppContext();
   const [vehicles, setVehicles] = useState([]);
   const [reminders, setReminders] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -19,13 +21,15 @@ export default function Reminders() {
   });
 
   useEffect(() => {
-    fetchVehicles();
-    fetchReminders();
-  }, []);
+    if (user) {
+      fetchVehicles();
+      fetchReminders();
+    }
+  }, [user]);
 
   async function fetchVehicles() {
     try {
-      const q = query(collection(db, "vehicles"));
+      const q = query(collection(db, "vehicles"), where("userId", "==", user.uid));
       const querySnapshot = await getDocs(q);
       setVehicles(querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
     } catch (err) {
@@ -35,7 +39,7 @@ export default function Reminders() {
 
   async function fetchReminders() {
     try {
-      const q = query(collection(db, "reminders"));
+      const q = query(collection(db, "reminders"), where("userId", "==", user.uid));
       const querySnapshot = await getDocs(q);
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
@@ -63,6 +67,7 @@ export default function Reminders() {
     try {
       const selectedVehicle = vehicles.find(v => v.id === formData.vehicleId);
       await addDoc(collection(db, 'reminders'), {
+        userId: user.uid,
         vehicleId: formData.vehicleId,
         vehicleName: `${selectedVehicle.make} ${selectedVehicle.model} (${selectedVehicle.licensePlate})`,
         reminderType: formData.reminderType,

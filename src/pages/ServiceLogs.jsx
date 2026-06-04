@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { db, storage } from '../firebase';
-import { collection, addDoc, getDocs, doc, deleteDoc, query } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, deleteDoc, query, where } from 'firebase/firestore';
 import { FaEdit, FaTrash, FaImage } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { useAppContext } from '../context/AppContext';
 
 export default function ServiceLogs() {
+  const { user } = useAppContext();
   const [vehicles, setVehicles] = useState([]);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -23,13 +25,15 @@ export default function ServiceLogs() {
   });
 
   useEffect(() => {
-    fetchVehicles();
-    fetchServices();
-  }, []);
+    if (user) {
+      fetchVehicles();
+      fetchServices();
+    }
+  }, [user]);
 
   async function fetchVehicles() {
     try {
-      const q = query(collection(db, "vehicles"));
+      const q = query(collection(db, "vehicles"), where("userId", "==", user.uid));
       const querySnapshot = await getDocs(q);
       setVehicles(querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
     } catch (err) {
@@ -40,7 +44,7 @@ export default function ServiceLogs() {
   async function fetchServices() {
     try {
       // For simplicity, just get docs without complex indexing
-      const q = query(collection(db, "services"));
+      const q = query(collection(db, "services"), where("userId", "==", user.uid));
       const querySnapshot = await getDocs(q);
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       // Sort in memory by date descending
@@ -84,6 +88,7 @@ export default function ServiceLogs() {
 
       const selectedVehicle = vehicles.find(v => v.id === formData.vehicleId);
       await addDoc(collection(db, 'services'), {
+        userId: user.uid,
         vehicleId: formData.vehicleId,
         vehicleName: `${selectedVehicle.make} ${selectedVehicle.model} (${selectedVehicle.licensePlate})`,
         serviceType: formData.serviceType,

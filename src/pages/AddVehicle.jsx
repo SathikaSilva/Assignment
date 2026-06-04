@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { db } from '../firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
+import { useAppContext } from '../context/AppContext';
 
 export default function AddVehicle() {
   const navigate = useNavigate();
+  const { user } = useAppContext();
   const [formData, setFormData] = useState({
     name: '',
     make: '',
@@ -46,6 +48,7 @@ export default function AddVehicle() {
       }
 
       await addDoc(collection(db, 'vehicles'), {
+        userId: user.uid,
         name: formData.name,
         make: formData.make,
         model: formData.model,

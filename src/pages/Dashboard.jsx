@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { db } from '../firebase';
-import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, deleteDoc, query, where } from 'firebase/firestore';
 import { useAppContext } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -16,9 +16,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     async function loadDashboardData() {
+      if (!user) return;
       try {
         // Load Vehicles
-        const vSnapshot = await getDocs(collection(db, "vehicles"));
+        const qV = query(collection(db, "vehicles"), where("userId", "==", user.uid));
+        const vSnapshot = await getDocs(qV);
         const vData = vSnapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
@@ -26,7 +28,8 @@ export default function Dashboard() {
         setVehicles(vData);
 
         // Load Services for Metrics
-        const sSnapshot = await getDocs(collection(db, "services"));
+        const qS = query(collection(db, "services"), where("userId", "==", user.uid));
+        const sSnapshot = await getDocs(qS);
         const sData = sSnapshot.docs.map(doc => doc.data());
         
         setTotalServices(sData.length);
