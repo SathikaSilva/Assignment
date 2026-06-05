@@ -4,7 +4,7 @@ MotoLogger is a premium, minimal, and fully-featured Progressive Web App (PWA) d
 
 ## Live Hosted URL
 
-👉 **[INSERT YOUR LIVE HOSTED URL HERE AFTER DEPLOYING]**
+👉 **[https://motologger-ac304.web.app](https://motologger-ac304.web.app)**
 
 ## Features
 - **Garage Management:** Add, edit, and manage multiple vehicles.
@@ -28,7 +28,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/motologger.git
+git clone https://github.com/sathikasilva/motologger.git
 cd motologger
 ```
 
