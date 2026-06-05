@@ -4,8 +4,8 @@ MotoLogger is a premium, minimal, and fully-featured Progressive Web App (PWA) d
 
 ## Live Hosted URL
 
-👉 **[https://motologger-ac304.web.app](https://motologger-ac304.web.app)**
-
+👉 **App URL:** [https://motologger-ac304.web.app](https://motologger-ac304.web.app)
+👉 **Firebase Console:** [https://console.firebase.google.com/project/motologger-ac304/overview](https://console.firebase.google.com/project/motologger-ac304/overview)
 ## Features
 - **Garage Management:** Add, edit, and manage multiple vehicles.
 - **Service Logs:** Record maintenance history, costs, and upload receipt images.
